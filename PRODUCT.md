@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: Next.js 16 (App Router) + TypeScript, Tailwind CSS v4, three.js via React Three Fiber, Framer Motion. Chosen by the user; existing scaffold in `frontend/`.
+delegated: Next.js 16 (App Router) + TypeScript, Tailwind CSS v4, three.js via React Three Fiber, Framer Motion. Chosen by the user; application source in `src/`.
 
 ## Users
 
@@ -20,7 +20,7 @@ A personal portfolio that lets a prospective client understand what the develope
 
 ## Positioning
 
-The differentiator is demonstrated craft: interactive, animated web work shown as working artifacts rather than described in a list of services. Open decision: the owner's real specialty and project history must replace the placeholder content before launch.
+The differentiator is demonstrated craft: interactive, animated web work shown as working artifacts rather than described in a list of services. Project descriptions and gallery media are maintained alongside the profile content in `src/lib/data.ts`.
 
 ## Operating Context
 
