@@ -1,76 +1,50 @@
-# Portafolio
+# Portfolio
 
-Portafolio personal de una página construido con Next.js 16 (App Router), TypeScript, Tailwind CSS v4, three.js (React Three Fiber) y Framer Motion.
+A single-page engineering portfolio built with Next.js App Router, TypeScript,
+Tailwind CSS, Three.js, React Three Fiber, and Framer Motion. It presents project
+case studies, stack information, and contact links. The repository already contains
+project content and gallery assets.
 
-## Stack
+## Local development
 
-- **Next.js 16** con App Router, Turbopack y Cache Components.
-- **TypeScript** estricto.
-- **Tailwind CSS v4** con tokens en `src/app/globals.css`.
-- **three.js / React Three Fiber** para la escena del hero.
-- **Framer Motion** para la entrada del hero y el despliegue de fichas.
-- **next/font** con Bricolage Grotesque (display), Archivo (texto) y Azeret Mono (anotaciones).
+Use Node.js and the pnpm version pinned in [package.json](package.json).
 
-## Empezar
-
-```bash
-pnpm install
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Open [localhost:3000](http://localhost:3000). The site does not require an API
+key or a separate database for local preview.
 
-```bash
-pnpm lint     # ESLint
-pnpm build    # build de producción
-pnpm start    # servidor de producción
+```sh
+pnpm lint
+pnpm build
+pnpm start
 ```
 
-## Contenido
+Run the last command after a successful build to preview the production output.
+If a clean build cannot download fonts, check network access for the fonts
+configured through `next/font`.
 
-Todo el texto editable está en `src/lib/data.ts`:
+## Content and design
 
-- `profile`: nombre, rol, ciudad, email, bio y disponibilidad.
-- `projects`: proyectos de muestra, con rol, stack, resumen y ficha.
-- `skillGroups`: grupos de herramientas.
-- `navItems`: enlaces de navegación.
+| Where | What to edit |
+| --- | --- |
+| [src/lib/data.ts](src/lib/data.ts) | Profile, project entries, screenshot metadata, skills, and navigation |
+| [src/app/layout.tsx](src/app/layout.tsx) | Page metadata and fonts |
+| [src/app/globals.css](src/app/globals.css) | Palette, typography tokens, and global styles |
+| [public/images/projects](public/images/projects) | Static project screenshots |
+| [src/components/three/HeroScene.tsx](src/components/three/HeroScene.tsx) | React Three Fiber hero scene |
 
-Los proyectos actuales son **contenido de muestra**. Reemplázalos por casos reales antes de publicar. El email es `hola@tudominio.com`; cámbialo en `profile.email`.
-
-## Diseño
-
-El sistema visual está documentado en `DESIGN.md` y el contexto de producto en `PRODUCT.md`. Los tokens viven en `src/app/globals.css`:
-
-- `--color-ink`, `--color-paper`, `--color-oxide`, `--color-rule`.
-- `--font-display`, `--font-sans`, `--font-mono`.
-
-La escena 3D está en `src/components/three/HeroScene.tsx` y se pausa cuando sale del viewport. Respeta `prefers-reduced-motion`.
-
-## Impeccable
-
-El proyecto tiene instalado [Impeccable](https://impeccable.style) en `.opencode/`. Para revisar el código:
-
-```bash
-npx impeccable detect src/
-npx impeccable detect http://localhost:3000 --viewport 390x844
-npx impeccable update
-```
-
-Las excepciones intencionales del detector viven en `.impeccable/config.json`.
-
-## Estructura
-
-```
-src/
-├── app/                 # layout, página y estilos globales
-├── components/
-│   ├── layout/          # header, navegación y footer
-│   ├── sections/        # hero, proyectos, sobre mí, skills, contacto
-│   ├── three/           # escena del hero
-│   └── ui/              # placas, títulos y marca
-└── lib/data.ts          # contenido editable
-```
+See [DESIGN.md](DESIGN.md) for visual rules and [PRODUCT.md](PRODUCT.md) for the
+audience and content model. Check project galleries and keyboard navigation on a
+narrow viewport after editing content. The 3D hero respects reduced-motion
+settings and pauses when outside the viewport.
 
 ## Deploy
 
-Despliega en Vercel o en cualquier host que ejecute Next.js. Antes de publicar: reemplaza el contenido de muestra, define el dominio real y actualiza la metadata en `src/app/layout.tsx`.
+Deploy as a Next.js application on a compatible host. Run the production build
+first, confirm the metadata and contact routes for the intended domain, and open
+each gallery to verify its asset paths. Keep the Node.js and pnpm versions
+consistent with the development and build environments.
